@@ -39,28 +39,67 @@ const I18N = {
     fail: 'Das ließ sich nicht berechnen.',
     blank: 'Bitte einen Betrag eingeben.',
     badRate: 'Bitte einen Steuersatz zwischen 0 und 100 eingeben.'
+  },
+  es: {
+    custom: 'Tipo personalizado…',
+    net: 'Neto (sin impuesto)',
+    tax: 'Impuesto',
+    gross: 'Bruto (con impuesto)',
+    rate: 'Tipo',
+    money: (n) => new Intl.NumberFormat('es-ES', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(n),
+    pct: (r) => (r * 100).toFixed(2).replace(/\.00$/, '').replace('.', ',') + '%',
+    fail: 'No se ha podido calcular.',
+    blank: 'Introduzca un importe.',
+    badRate: 'Introduzca un tipo impositivo entre 0 y 100.'
+  },
+  pt: {
+    custom: 'Alíquota personalizada…',
+    net: 'Líquido (sem imposto)',
+    tax: 'Imposto',
+    gross: 'Bruto (com imposto)',
+    rate: 'Alíquota',
+    money: (n) => new Intl.NumberFormat('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(n),
+    pct: (r) => (r * 100).toFixed(2).replace(/\.00$/, '').replace('.', ',') + '%',
+    fail: 'Não foi possível calcular.',
+    blank: 'Insira um valor.',
+    badRate: 'Insira uma alíquota de imposto entre 0 e 100.'
   }
 };
 
 const t = I18N[locale] || I18N.en;
-const rateKey = { en: 'en', ja: 'ja', de: 'de' }[locale] || 'en';
+const rateKey = { en: 'en', ja: 'ja', de: 'de', es: 'es', pt: 'pt' }[locale] || 'en';
 
 function fillRates() {
   const sel = $('rate');
-  const def = document.body.dataset.defaultRate || '0.10';
-  const opts = allPresets().map((p) => {
-    const selected = String(p.rate) === String(Number(def)) ? ' selected' : '';
-    return `<option value="${p.rate}"${selected}>${p[rateKey]}</option>`;
+  const defId = document.body.dataset.defaultId || '';
+  const defRate = document.body.dataset.defaultRate || '0.10';
+  const presets = allPresets();
+  let selectedId = defId;
+  if (!selectedId && defRate !== 'custom') {
+    const match = presets.find((p) => String(p.rate) === String(Number(defRate)));
+    if (match) selectedId = match.id;
+  }
+  const opts = presets.map((p) => {
+    const selected = p.id === selectedId ? ' selected' : '';
+    return `<option value="${p.id}"${selected}>${p[rateKey] || p.en}</option>`;
   });
-  opts.push(`<option value="custom">${t.custom}</option>`);
+  const customSelected = (!selectedId && defRate === 'custom') ? ' selected' : '';
+  opts.push(`<option value="custom"${customSelected}>${t.custom}</option>`);
   sel.innerHTML = opts.join('');
+  if (customSelected) {
+    $('wrap-custom').hidden = false;
+    const cr = document.body.dataset.customRate;
+    if (cr) $('custom').value = cr;
+  }
 }
 
 function currentRate() {
   const v = $('rate').value;
   $('wrap-custom').hidden = v !== 'custom';
   if (v === 'custom') return parseRate($('custom').value);
-  return Number(v);
+  const preset = allPresets().find((p) => p.id === v);
+  if (!preset) throw new TaxError('Enter a valid tax rate.');
+  return Number(preset.rate);
 }
 
 function render() {

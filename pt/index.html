@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Calculadora de preço com imposto | Uo</title>
+<meta name="description" content="Converta preços sem imposto e com imposto. Use uma alíquota personalizada para ICMS, IBS, CBS ou outros tributos do Brasil, ou as predefinições de IVA de Portugal e Espanha, Japão e Alemanha. Roda no navegador. Não é consultoria fiscal." />
+<meta name="robots" content="index,follow" />
+<meta name="keywords" content="calculadora de imposto, preço com imposto, preço sem imposto, alíquota, ICMS, IBS, CBS, IVA" />
+<link rel="canonical" href="https://kkkkkkooo999-cyber.github.io/tax-price-calculator/pt/" />
+<link rel="alternate" hreflang="en" href="https://kkkkkkooo999-cyber.github.io/tax-price-calculator/" />
+<link rel="alternate" hreflang="ja" href="https://kkkkkkooo999-cyber.github.io/tax-price-calculator/ja/" />
+<link rel="alternate" hreflang="de" href="https://kkkkkkooo999-cyber.github.io/tax-price-calculator/de/" />
+<link rel="alternate" hreflang="es" href="https://kkkkkkooo999-cyber.github.io/tax-price-calculator/es/" />
+<link rel="alternate" hreflang="pt-BR" href="https://kkkkkkooo999-cyber.github.io/tax-price-calculator/pt/" />
+<link rel="alternate" hreflang="x-default" href="https://kkkkkkooo999-cyber.github.io/tax-price-calculator/" />
+<meta property="og:title" content="Calculadora de preço com imposto | Uo Automation Lab" />
+<meta property="og:description" content="Calcule o valor líquido, o imposto e o valor bruto no navegador. Informe a sua alíquota. Não é consultoria fiscal." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://kkkkkkooo999-cyber.github.io/tax-price-calculator/pt/" />
+<meta name="twitter:card" content="summary" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Calculadora de preço com imposto","inLanguage":"pt-BR","applicationCategory":"BusinessApplication","operatingSystem":"Any","url":"https://kkkkkkooo999-cyber.github.io/tax-price-calculator/pt/","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"BRL"},"creator":{"@type":"Organization","name":"Uo Automation Lab","url":"https://payhip.com/UoAutomationLab"}}
+</script>
+<link rel="stylesheet" href="../css/style.css" />
+</head>
+<body data-locale="pt" data-default-rate="custom" data-custom-rate="18">
+<header class="site-header">
+  <div class="brand">
+    <span class="logo" aria-hidden="true">%</span>
+    <div class="brand-text">
+      <span class="brand-name">Preço com imposto</span>
+      <span class="brand-lab">Uo Automation Lab</span>
+    </div>
+  </div>
+  <nav>
+    <a href="https://kkkkkkooo999-cyber.github.io/" class="ghlink">Ferramentas</a>
+    <a href="https://kkkkkkooo999-cyber.github.io/tax-price-calculator/pt/" class="ghlink" aria-current="page">Preço com imposto</a>
+    <a href="https://payhip.com/UoAutomationLab" class="ghlink" rel="noopener">Loja</a>
+    <a href="https://github.com/kkkkkkooo999-cyber/tax-price-calculator" class="ghlink" rel="noopener">GitHub ↗</a>
+  </nav>
+  <nav class="langs" aria-label="Idioma">
+    <a class="lang-link" href="../" hreflang="en" lang="en">EN</a>
+    <a class="lang-link" href="../ja/" hreflang="ja" lang="ja">日本語</a>
+    <a class="lang-link" href="../de/" hreflang="de" lang="de">Deutsch</a>
+    <a class="lang-link" href="../es/" hreflang="es" lang="es">Español</a>
+    <a class="lang-link" href="../pt/" hreflang="pt-BR" lang="pt-BR" aria-current="page">Português</a>
+  </nav>
+</header>
+<main>
+  <section class="hero">
+    <h1>Calculadora de <span class="accent">preço com imposto</span></h1>
+    <p class="sub">Passe de preços sem imposto (líquidos) para preços com imposto (brutos), ou o contrário. No Brasil, as alíquotas de ICMS, IBS, CBS e outros tributos variam — digite a sua. Há também predefinições do IVA de Portugal (23% / 13% / 6%) e da Espanha, do imposto japonês e do MwSt alemão. Tudo permanece no seu navegador.</p>
+    <p class="disclaimer">Ferramenta educacional. Não constitui consultoria fiscal, jurídica ou contábil. As alíquotas podem mudar — verifique a alíquota oficial vigente.</p>
+  </section>
+  <section class="card">
+    <div class="fields">
+      <div class="field">
+        <label for="direction">Direção</label>
+        <select id="direction">
+          <option value="net-to-gross">Líquido (sem imposto) → bruto (com imposto)</option>
+          <option value="gross-to-net">Bruto (com imposto) → líquido (sem imposto)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="rate">Alíquota</label>
+        <select id="rate"></select>
+      </div>
+      <div class="field" id="wrap-custom" hidden>
+        <label for="custom">Alíquota personalizada (%)</label>
+        <input id="custom" type="number" inputmode="decimal" min="0" max="100" step="any" value="18" />
+      </div>
+      <div class="field">
+        <label for="amount">Valor</label>
+        <input id="amount" type="number" inputmode="decimal" min="0" step="any" value="100" />
+      </div>
+    </div>
+    <p id="error" class="error" hidden></p>
+    <div id="stats" class="stat-grid" hidden></div>
+    <p class="privacy">Os valores são calculados nesta página. Nada é enviado a um servidor.</p>
+  </section>
+  <aside class="cta card" aria-label="Reserva de impostos para freelancers">
+    <h2 class="cta-head">Guarde também uma reserva para impostos</h2>
+    <p class="cta-body">Esta página apenas converte um preço. Se você separa impostos de cada recebimento como autônomo, comece com a calculadora gratuita de reserva de impostos (Excel). A planilha completa adiciona um registro de pagamentos e o controle de vencimentos.</p>
+    <p class="cta-actions">
+      <a class="btn btn-primary" href="https://payhip.com/b/ni42f" rel="noopener">Calculadora gratuita de reserva de impostos</a>
+      <a class="btn" href="https://payhip.com/b/LpCs0" rel="noopener">Planilha completa de reserva de impostos</a>
+    </p>
+    <p class="cta-more">Também está no <a href="https://payhip.com/b/zXcb4" rel="noopener">Freelancer Kit</a>. Isto não é consultoria fiscal. Para uma fatura avulsa, use o <a href="https://kkkkkkooo999-cyber.github.io/invoice-generator/pt/">gerador de faturas</a>.</p>
+  </aside>
+  <section class="card howto">
+    <h2>Como os números funcionam</h2>
+    <p>Bruto (com imposto) = líquido × (1 + alíquota), arredondado para duas casas decimais. Líquido (sem imposto) = bruto ÷ (1 + alíquota), também arredondado para centavos. O imposto é o bruto menos o líquido, para que os três valores fechem. Exemplo com uma alíquota personalizada de 18% (apenas ilustrativa): 100 líquidos resultam em 118 brutos; 100 brutos resultam em 84,75 líquidos e 15,25 de imposto.</p>
+    <p>No Brasil, as alíquotas de ICMS, IBS, CBS e outros tributos variam conforme o produto, o setor e o local. Os 18% pré-preenchidos são só um exemplo, não uma alíquota oficial. Esta página não decide qual alíquota se aplica ao seu caso nem se há isenção. Confirme com um contador ou com o fisco. Para definir o preço do produto antes dos impostos, use a <a href="https://kkkkkkooo999-cyber.github.io/pricing-margin-calculator/">calculadora de margem de lucro</a>.</p>
+  </section>
+</main>
+<footer class="site-footer">
+  <p>Uma ferramenta gratuita do <a href="https://payhip.com/UoAutomationLab" rel="noopener">Uo Automation Lab</a>. Não é consultoria fiscal.</p>
+  <p>Mais ferramentas: <a href="https://kkkkkkooo999-cyber.github.io/">índice de ferramentas</a> · <a href="https://kkkkkkooo999-cyber.github.io/pricing-margin-calculator/">calculadora de margem</a> · <a href="https://kkkkkkooo999-cyber.github.io/qr-menu-generator/">gerador de cardápio QR</a> · <a href="https://kkkkkkooo999-cyber.github.io/tax-price-calculator/pt/">calculadora de preço com imposto</a> · <a href="https://kkkkkkooo999-cyber.github.io/invoice-generator/pt/">gerador de faturas</a></p>
+  <p class="attr">Calculadora original do Uo Automation Lab, licença MIT. Consulte o LICENSE neste repositório.</p>
+</footer>
+<script type="module" src="../js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Calculadora de precio con IVA (España 21%/10%/4%) | Uo</title>
+<meta name="description" content="Convierta precios sin IVA y con IVA para España (21%, 10% y 4%), y también para Japón (10%/8%) y Alemania (MwSt 19%/7%). Funciona en el navegador. No constituye asesoramiento fiscal." />
+<meta name="robots" content="index,follow" />
+<meta name="keywords" content="calculadora IVA, precio con IVA, IVA 21%, IVA reducido 10%, IVA superreducido 4%, brutto netto, impuesto incluido" />
+<link rel="canonical" href="https://kkkkkkooo999-cyber.github.io/tax-price-calculator/es/" />
+<link rel="alternate" hreflang="en" href="https://kkkkkkooo999-cyber.github.io/tax-price-calculator/" />
+<link rel="alternate" hreflang="ja" href="https://kkkkkkooo999-cyber.github.io/tax-price-calculator/ja/" />
+<link rel="alternate" hreflang="de" href="https://kkkkkkooo999-cyber.github.io/tax-price-calculator/de/" />
+<link rel="alternate" hreflang="es" href="https://kkkkkkooo999-cyber.github.io/tax-price-calculator/es/" />
+<link rel="alternate" hreflang="pt-BR" href="https://kkkkkkooo999-cyber.github.io/tax-price-calculator/pt/" />
+<link rel="alternate" hreflang="x-default" href="https://kkkkkkooo999-cyber.github.io/tax-price-calculator/" />
+<meta property="og:title" content="Calculadora de precio con IVA (21%/10%/4%) | Uo Automation Lab" />
+<meta property="og:description" content="Calcule el neto, el IVA y el bruto para España (21%/10%/4%), Japón y Alemania. Todo en el navegador. No constituye asesoramiento fiscal." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://kkkkkkooo999-cyber.github.io/tax-price-calculator/es/" />
+<meta name="twitter:card" content="summary" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Calculadora de precio con IVA","inLanguage":"es","applicationCategory":"BusinessApplication","operatingSystem":"Any","url":"https://kkkkkkooo999-cyber.github.io/tax-price-calculator/es/","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"creator":{"@type":"Organization","name":"Uo Automation Lab","url":"https://payhip.com/UoAutomationLab"}}
+</script>
+<link rel="stylesheet" href="../css/style.css" />
+</head>
+<body data-locale="es" data-default-rate="0.21" data-default-id="es-21">
+<header class="site-header">
+  <div class="brand">
+    <span class="logo" aria-hidden="true">IVA</span>
+    <div class="brand-text">
+      <span class="brand-name">Calculadora de IVA</span>
+      <span class="brand-lab">Uo Automation Lab</span>
+    </div>
+  </div>
+  <nav>
+    <a href="https://kkkkkkooo999-cyber.github.io/" class="ghlink">Herramientas</a>
+    <a href="https://kkkkkkooo999-cyber.github.io/tax-price-calculator/es/" class="ghlink" aria-current="page">Precio con IVA</a>
+    <a href="https://payhip.com/UoAutomationLab" class="ghlink" rel="noopener">Tienda</a>
+    <a href="https://github.com/kkkkkkooo999-cyber/tax-price-calculator" class="ghlink" rel="noopener">GitHub ↗</a>
+  </nav>
+  <nav class="langs" aria-label="Idioma">
+    <a class="lang-link" href="../" hreflang="en" lang="en">EN</a>
+    <a class="lang-link" href="../ja/" hreflang="ja" lang="ja">日本語</a>
+    <a class="lang-link" href="../de/" hreflang="de" lang="de">Deutsch</a>
+    <a class="lang-link" href="../es/" hreflang="es" lang="es" aria-current="page">Español</a>
+    <a class="lang-link" href="../pt/" hreflang="pt-BR" lang="pt-BR">Português</a>
+  </nav>
+</header>
+<main>
+  <section class="hero">
+    <h1>Calculadora de <span class="accent">precio con IVA</span></h1>
+    <p class="sub">Pase de precios sin IVA (netos) a precios con IVA (brutos), o al revés, con el IVA de España (21% / 10% / 4%), el impuesto al consumo de Japón (10% / 8%) y el MwSt de Alemania (19% / 7%), o escriba un tipo personalizado. Todo se queda en su navegador.</p>
+    <p class="disclaimer">Herramienta educativa. No constituye asesoramiento fiscal, legal ni contable. Los tipos pueden cambiar; compruebe el tipo oficial vigente.</p>
+  </section>
+  <section class="card">
+    <div class="fields">
+      <div class="field">
+        <label for="direction">Dirección</label>
+        <select id="direction">
+          <option value="net-to-gross">Neto (sin impuesto) → bruto (con impuesto)</option>
+          <option value="gross-to-net">Bruto (con impuesto) → neto (sin impuesto)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="rate">Tipo impositivo</label>
+        <select id="rate"></select>
+      </div>
+      <div class="field" id="wrap-custom" hidden>
+        <label for="custom">Tipo personalizado (%)</label>
+        <input id="custom" type="number" inputmode="decimal" min="0" max="100" step="any" value="21" />
+      </div>
+      <div class="field">
+        <label for="amount">Importe</label>
+        <input id="amount" type="number" inputmode="decimal" min="0" step="any" value="100" />
+      </div>
+    </div>
+    <p id="error" class="error" hidden></p>
+    <div id="stats" class="stat-grid" hidden></div>
+    <p class="privacy">Los importes se calculan en esta página. No se envía ningún dato.</p>
+  </section>
+  <aside class="cta card" aria-label="Reserva de impuestos para autónomos">
+    <h2 class="cta-head">Reserve también una parte para impuestos</h2>
+    <p class="cta-body">Esta página solo convierte un precio. Si aparta impuestos de cada pago como autónomo, empiece con la calculadora gratuita de reserva de impuestos (Excel). La hoja completa añade un registro de pagos y el seguimiento de vencimientos.</p>
+    <p class="cta-actions">
+      <a class="btn btn-primary" href="https://payhip.com/b/ni42f" rel="noopener">Calculadora gratuita de reserva de impuestos</a>
+      <a class="btn" href="https://payhip.com/b/LpCs0" rel="noopener">Hoja completa de reserva de impuestos</a>
+    </p>
+    <p class="cta-more">También está en el <a href="https://payhip.com/b/zXcb4" rel="noopener">Freelancer Kit</a>. Esto no es asesoramiento fiscal. Para una sola factura, pruebe el <a href="https://kkkkkkooo999-cyber.github.io/invoice-generator/es/">generador de facturas</a>.</p>
+  </aside>
+  <section class="card howto">
+    <h2>Cómo funcionan los números</h2>
+    <p>Bruto (con impuesto) = neto × (1 + tipo), redondeado a dos decimales. Neto (sin impuesto) = bruto ÷ (1 + tipo), también redondeado a céntimos. El impuesto es el bruto menos el neto, para que las tres cifras cuadren. Ejemplo: 100 netos al 21% de España son 121 brutos; 100 brutos al 21% son 82,64 netos y 17,36 de impuesto.</p>
+    <p>A finales de 2026, el IVA general en España se cita a menudo en el 21%, con tipos reducido (10%) y superreducido (4%) para algunos bienes. Esta página no decide qué tipo se aplica a sus productos ni si está exento. Confírmelo con la Administración tributaria o un asesor. Para fijar el precio antes de impuestos, use la <a href="https://kkkkkkooo999-cyber.github.io/pricing-margin-calculator/">calculadora de márgenes</a>.</p>
+  </section>
+</main>
+<footer class="site-footer">
+  <p>Una herramienta gratuita de <a href="https://payhip.com/UoAutomationLab" rel="noopener">Uo Automation Lab</a>. No constituye asesoramiento fiscal.</p>
+  <p>Más herramientas: <a href="https://kkkkkkooo999-cyber.github.io/">índice de herramientas</a> · <a href="https://kkkkkkooo999-cyber.github.io/pricing-margin-calculator/">calculadora de márgenes</a> · <a href="https://kkkkkkooo999-cyber.github.io/qr-menu-generator/">generador de menú QR</a> · <a href="https://kkkkkkooo999-cyber.github.io/tax-price-calculator/es/">calculadora de IVA</a> · <a href="https://kkkkkkooo999-cyber.github.io/invoice-generator/es/">generador de facturas</a></p>
+  <p class="attr">Calculadora original de Uo Automation Lab, licencia MIT. Consulte LICENSE en este repositorio.</p>
+</footer>
+<script type="module" src="../js/app.js"></script>
+</body>
+</html>
