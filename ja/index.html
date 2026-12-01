@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>税込み・税抜き計算（消費税 10% / 8%）| Uo</title>
+<meta name="description" content="消費税の標準税率10%と軽減税率8%で、税込み・税抜き・税額をその場で計算する無料ツール。ブラウザだけで完結し、入力は送信されません。税務相談ではありません。" />
+<meta name="robots" content="index,follow" />
+<meta name="keywords" content="税込み 計算, 税抜き 計算, 消費税 10%, 軽減税率 8%, 消費税 計算機" />
+<link rel="canonical" href="https://kkkkkkooo999-cyber.github.io/tax-price-calculator/ja/" />
+<link rel="alternate" hreflang="en" href="https://kkkkkkooo999-cyber.github.io/tax-price-calculator/" />
+<link rel="alternate" hreflang="ja" href="https://kkkkkkooo999-cyber.github.io/tax-price-calculator/ja/" />
+<link rel="alternate" hreflang="de" href="https://kkkkkkooo999-cyber.github.io/tax-price-calculator/de/" />
+<link rel="alternate" hreflang="x-default" href="https://kkkkkkooo999-cyber.github.io/tax-price-calculator/" />
+<meta property="og:title" content="税込み・税抜き計算（消費税 10% / 8%）| Uo Automation Lab" />
+<meta property="og:description" content="消費税10%・軽減税率8%の税込み・税抜き・税額をブラウザだけで計算。税務相談ではありません。" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://kkkkkkooo999-cyber.github.io/tax-price-calculator/ja/" />
+<meta name="twitter:card" content="summary" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"税込み・税抜き計算","inLanguage":"ja","applicationCategory":"BusinessApplication","operatingSystem":"Any","url":"https://kkkkkkooo999-cyber.github.io/tax-price-calculator/ja/","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"creator":{"@type":"Organization","name":"Uo Automation Lab","url":"https://payhip.com/UoAutomationLab"}}
+</script>
+<link rel="stylesheet" href="../css/style.css" />
+</head>
+<body data-locale="ja" data-default-rate="0.10">
+<header class="site-header">
+  <div class="brand">
+    <span class="logo" aria-hidden="true">税</span>
+    <div class="brand-text">
+      <span class="brand-name">税込み計算</span>
+      <span class="brand-lab">Uo Automation Lab</span>
+    </div>
+  </div>
+  <nav>
+    <a href="https://kkkkkkooo999-cyber.github.io/" class="ghlink">ツール</a>
+    <a href="https://kkkkkkooo999-cyber.github.io/tax-price-calculator/ja/" class="ghlink" aria-current="page">税込み計算</a>
+    <a href="https://payhip.com/UoAutomationLab" class="ghlink" rel="noopener">ショップ</a>
+    <a href="https://github.com/kkkkkkooo999-cyber/tax-price-calculator" class="ghlink" rel="noopener">GitHub ↗</a>
+  </nav>
+  <nav class="langs" aria-label="言語">
+    <a class="lang-link" href="../" hreflang="en" lang="en">EN</a>
+    <a class="lang-link" href="../ja/" hreflang="ja" lang="ja" aria-current="page">日本語</a>
+    <a class="lang-link" href="../de/" hreflang="de" lang="de">Deutsch</a>
+  </nav>
+</header>
+<main>
+  <section class="hero">
+    <h1>消費税の<span class="accent">税込み・税抜き計算</span></h1>
+    <p class="sub">標準税率10%と軽減税率8%で、税抜き（本体価格）と税込み、税額を相互に計算します。計算はこのブラウザ内だけで行われます。</p>
+    <p class="disclaimer">学習用の計算機です。税務・法律・会計の助言ではありません。税率は変更されることがあります。最新の公式情報を確認してください。</p>
+  </section>
+  <section class="card">
+    <div class="fields">
+      <div class="field">
+        <label for="direction">計算の向き</label>
+        <select id="direction">
+          <option value="net-to-gross">税抜き → 税込み</option>
+          <option value="gross-to-net">税込み → 税抜き</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="rate">税率</label>
+        <select id="rate"></select>
+      </div>
+      <div class="field" id="wrap-custom" hidden>
+        <label for="custom">任意の税率（%）</label>
+        <input id="custom" type="number" inputmode="decimal" min="0" max="100" step="any" value="10" />
+      </div>
+      <div class="field">
+        <label for="amount">金額</label>
+        <input id="amount" type="number" inputmode="decimal" min="0" step="any" value="1000" />
+      </div>
+    </div>
+    <p id="error" class="error" hidden></p>
+    <div id="stats" class="stat-grid" hidden></div>
+    <p class="privacy">入力内容はこのページ上で計算され、送信されません。</p>
+  </section>
+  <aside class="cta card" aria-label="請求書パック">
+    <h2 class="cta-head">計算したら、請求書に載せましょう</h2>
+    <p class="cta-body">Invoice &amp; Quote Pack には日本語テンプレートと登録番号欄があります。無料サンプルからお試しください。</p>
+    <p class="cta-actions">
+      <a class="btn btn-primary" href="https://payhip.com/b/RuSP3" rel="noopener">無料の請求書サンプル</a>
+      <a class="btn" href="https://payhip.com/b/t6Dve" rel="noopener">請求書パック（製品版）</a>
+    </p>
+    <p class="cta-more"><a href="https://kkkkkkooo999-cyber.github.io/invoice-generator/">請求書作成ツール</a>や<a href="https://payhip.com/b/pcsxw" rel="noopener">Excel サンプル</a>、<a href="https://payhip.com/UoAutomationLab" rel="noopener">Uo Automation Lab ショップ</a>もあります。</p>
+  </aside>
+  <section class="card howto">
+    <h2>計算のしくみ</h2>
+    <p>税込み = 税抜き ×（1 + 税率）を小数第2位で四捨五入し、税額は税込み − 税抜きです。税抜き = 税込み ÷（1 + 税率）も同様に丸めます。例：税抜き 1,000 円・税率 10% は税込み 1,100 円、税額 100 円です。</p>
+    <p>2026年時点でよく使われる目安は、標準税率 10% と一部の飲食料品などの軽減税率 8% です。どの税率が適用されるか、インボイス制度上の登録が必要かは、このページでは判断しません。税務署や専門家に確認してください。</p>
+  </section>
+</main>
+<footer class="site-footer">
+  <p><a href="https://payhip.com/UoAutomationLab" rel="noopener">Uo Automation Lab</a> の無料ツールです。税務相談ではありません。</p>
+  <p>ほかのツール: <a href="https://kkkkkkooo999-cyber.github.io/">ツール一覧</a> · <a href="https://kkkkkkooo999-cyber.github.io/pricing-margin-calculator/">利益率電卓</a> · <a href="https://kkkkkkooo999-cyber.github.io/qr-menu-generator/">QRメニュー作成</a> · <a href="https://kkkkkkooo999-cyber.github.io/tax-price-calculator/ja/">税込み計算</a> · <a href="https://kkkkkkooo999-cyber.github.io/invoice-generator/">請求書作成</a></p>
+  <p class="attr">計算機は Uo Automation Lab のオリジナルです（MIT License）。LICENSE をご覧ください。</p>
+</footer>
+<script type="module" src="../js/app.js"></script>
+</body>
+</html>

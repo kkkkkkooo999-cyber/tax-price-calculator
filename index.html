@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Tax-Inclusive Price Calculator (Japan 10%/8%, Germany 19%/7%) | Uo</title>
+<meta name="description" content="Convert tax-exclusive and tax-inclusive prices for Japan (consumption tax 10% and 8%) and Germany (MwSt 19% and 7%). Runs in your browser. Not tax advice." />
+<meta name="robots" content="index,follow" />
+<meta name="keywords" content="tax inclusive price calculator, 税込み 計算, MwSt Rechner, brutto netto, Japan 10% 8%, Germany 19% 7%" />
+<link rel="canonical" href="https://kkkkkkooo999-cyber.github.io/tax-price-calculator/" />
+<link rel="alternate" hreflang="en" href="https://kkkkkkooo999-cyber.github.io/tax-price-calculator/" />
+<link rel="alternate" hreflang="ja" href="https://kkkkkkooo999-cyber.github.io/tax-price-calculator/ja/" />
+<link rel="alternate" hreflang="de" href="https://kkkkkkooo999-cyber.github.io/tax-price-calculator/de/" />
+<link rel="alternate" hreflang="x-default" href="https://kkkkkkooo999-cyber.github.io/tax-price-calculator/" />
+<meta property="og:title" content="Tax-Inclusive Price Calculator | Uo Automation Lab" />
+<meta property="og:description" content="Work out net, tax and gross prices for Japan (10%/8%) and Germany (19%/7%). Private and client-side. Not tax advice." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://kkkkkkooo999-cyber.github.io/tax-price-calculator/" />
+<meta name="twitter:card" content="summary" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Tax-Inclusive Price Calculator","applicationCategory":"BusinessApplication","operatingSystem":"Any","url":"https://kkkkkkooo999-cyber.github.io/tax-price-calculator/","inLanguage":["en","ja","de"],"isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"creator":{"@type":"Organization","name":"Uo Automation Lab","url":"https://payhip.com/UoAutomationLab"},"description":"Free client-side tax-inclusive and tax-exclusive price calculator for Japan and Germany."}
+</script>
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body data-locale="en" data-default-rate="0.10">
+<header class="site-header">
+  <div class="brand">
+    <span class="logo" aria-hidden="true">税</span>
+    <div class="brand-text">
+      <span class="brand-name">Tax Price Calculator</span>
+      <span class="brand-lab">Uo Automation Lab</span>
+    </div>
+  </div>
+  <nav>
+    <a href="https://kkkkkkooo999-cyber.github.io/" class="ghlink">Tools</a>
+    <a href="https://kkkkkkooo999-cyber.github.io/tax-price-calculator/" class="ghlink" aria-current="page">Tax price</a>
+    <a href="https://payhip.com/UoAutomationLab" class="ghlink" rel="noopener">Shop</a>
+    <a href="https://github.com/kkkkkkooo999-cyber/tax-price-calculator" class="ghlink" rel="noopener">GitHub ↗</a>
+  </nav>
+  <nav class="langs" aria-label="Language">
+    <a class="lang-link" href="./" hreflang="en" lang="en" aria-current="page">EN</a>
+    <a class="lang-link" href="./ja/" hreflang="ja" lang="ja">日本語</a>
+    <a class="lang-link" href="./de/" hreflang="de" lang="de">Deutsch</a>
+  </nav>
+</header>
+<main>
+  <section class="hero">
+    <h1>Tax-inclusive <span class="accent">price calculator</span></h1>
+    <p class="sub">Switch between tax-exclusive (net) and tax-inclusive (gross) prices for Japan’s consumption tax (10% / 8%) and Germany’s MwSt (19% / 7%), or enter a custom rate. Everything stays in your browser.</p>
+    <p class="disclaimer">Educational tool only. Not tax, legal, or accounting advice. Rates can change — check the current official rate.</p>
+  </section>
+  <section class="card">
+    <div class="fields">
+      <div class="field">
+        <label for="direction">Direction</label>
+        <select id="direction">
+          <option value="net-to-gross">Net (exclusive) → gross (inclusive)</option>
+          <option value="gross-to-net">Gross (inclusive) → net (exclusive)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="rate">Tax rate</label>
+        <select id="rate"></select>
+      </div>
+      <div class="field" id="wrap-custom" hidden>
+        <label for="custom">Custom rate (%)</label>
+        <input id="custom" type="number" inputmode="decimal" min="0" max="100" step="any" value="10" />
+      </div>
+      <div class="field">
+        <label for="amount">Amount</label>
+        <input id="amount" type="number" inputmode="decimal" min="0" step="any" value="100" />
+      </div>
+    </div>
+    <p id="error" class="error" hidden></p>
+    <div id="stats" class="stat-grid" hidden></div>
+    <p class="privacy">Private by design: the amounts are calculated on this page. Nothing is uploaded.</p>
+  </section>
+  <aside class="cta card" aria-label="Get the invoice pack">
+    <h2 class="cta-head">Put the tax on the invoice</h2>
+    <p class="cta-body">The Invoice &amp; Quote Pack includes English, German, Spanish and Japanese templates, with a German Kleinunternehmer note and a Japanese registration number field. Start with the free sample.</p>
+    <p class="cta-actions">
+      <a class="btn btn-primary" href="https://payhip.com/b/RuSP3" rel="noopener">Free invoice sample</a>
+      <a class="btn" href="https://payhip.com/b/t6Dve" rel="noopener">Full invoice pack</a>
+    </p>
+    <p class="cta-more">Also: the <a href="https://kkkkkkooo999-cyber.github.io/invoice-generator/">invoice generator</a>, the <a href="https://payhip.com/b/pcsxw" rel="noopener">Excel sample</a>, or the <a href="https://payhip.com/UoAutomationLab" rel="noopener">Uo Automation Lab shop</a>.</p>
+  </aside>
+  <section class="card howto">
+    <h2>How the numbers work</h2>
+    <p>Gross (tax-inclusive) = net × (1 + rate), rounded to two decimal places. Net (tax-exclusive) = gross ÷ (1 + rate), also rounded to cents. Tax is then gross minus net so the three figures add up. Example: 100 net at 10% is 110 gross; 100 gross at Germany’s 19% is 84.03 net and 15.97 tax.</p>
+    <p>As of late 2026, Japan’s standard consumption tax is often quoted at 10% with a reduced 8% rate on some food, and Germany’s standard MwSt is often quoted at 19% with a reduced 7% rate. This page does not decide which rate applies to your goods or whether you are exempt (for example a German Kleinunternehmer). Confirm with a tax authority or advisor. For product pricing before tax, use the <a href="https://kkkkkkooo999-cyber.github.io/pricing-margin-calculator/">profit margin calculator</a>.</p>
+  </section>
+</main>
+<footer class="site-footer">
+  <p>A free tool from <a href="https://payhip.com/UoAutomationLab" rel="noopener">Uo Automation Lab</a>. Not tax advice.</p>
+  <p>More tools: <a href="https://kkkkkkooo999-cyber.github.io/">tool hub</a> · <a href="https://kkkkkkooo999-cyber.github.io/pricing-margin-calculator/">profit margin calculator</a> · <a href="https://kkkkkkooo999-cyber.github.io/qr-menu-generator/">QR menu generator</a> · <a href="https://kkkkkkooo999-cyber.github.io/tax-price-calculator/">tax-inclusive price calculator</a> · <a href="https://kkkkkkooo999-cyber.github.io/invoice-generator/">invoice generator</a> · <a href="https://kkkkkkooo999-cyber.github.io/excel-formula-explainer/">formula explainer</a> · <a href="https://kkkkkkooo999-cyber.github.io/csv-json-converter/">CSV ↔ JSON</a> · <a href="https://kkkkkkooo999-cyber.github.io/json-blueprint-viewer/">JSON / blueprints</a> · <a href="https://kkkkkkooo999-cyber.github.io/cron-expression-explainer/">cron explainer</a></p>
+  <p class="attr">Original calculator by Uo Automation Lab, MIT License. See LICENSE in this repository.</p>
+</footer>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

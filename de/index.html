@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>MwSt-Rechner (19 % / 7 %) | Uo</title>
+<meta name="description" content="Kostenloser MwSt-Rechner für Brutto, Netto und Steuerbetrag mit 19 % oder 7 %. Läuft nur im Browser. Keine Steuerberatung." />
+<meta name="robots" content="index,follow" />
+<meta name="keywords" content="MwSt Rechner, Mehrwertsteuer Rechner, brutto netto, 19 Prozent, 7 Prozent, Umsatzsteuer rechner kostenlos" />
+<link rel="canonical" href="https://kkkkkkooo999-cyber.github.io/tax-price-calculator/de/" />
+<link rel="alternate" hreflang="en" href="https://kkkkkkooo999-cyber.github.io/tax-price-calculator/" />
+<link rel="alternate" hreflang="ja" href="https://kkkkkkooo999-cyber.github.io/tax-price-calculator/ja/" />
+<link rel="alternate" hreflang="de" href="https://kkkkkkooo999-cyber.github.io/tax-price-calculator/de/" />
+<link rel="alternate" hreflang="x-default" href="https://kkkkkkooo999-cyber.github.io/tax-price-calculator/" />
+<meta property="og:title" content="MwSt-Rechner (19 % / 7 %) | Uo Automation Lab" />
+<meta property="og:description" content="Brutto, Netto und MwSt mit 19 % oder 7 % im Browser berechnen. Keine Steuerberatung." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://kkkkkkooo999-cyber.github.io/tax-price-calculator/de/" />
+<meta name="twitter:card" content="summary" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"MwSt-Rechner","inLanguage":"de","applicationCategory":"BusinessApplication","operatingSystem":"Any","url":"https://kkkkkkooo999-cyber.github.io/tax-price-calculator/de/","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"creator":{"@type":"Organization","name":"Uo Automation Lab","url":"https://payhip.com/UoAutomationLab"}}
+</script>
+<link rel="stylesheet" href="../css/style.css" />
+</head>
+<body data-locale="de" data-default-rate="0.19">
+<header class="site-header">
+  <div class="brand">
+    <span class="logo" aria-hidden="true">MwSt</span>
+    <div class="brand-text">
+      <span class="brand-name">MwSt-Rechner</span>
+      <span class="brand-lab">Uo Automation Lab</span>
+    </div>
+  </div>
+  <nav>
+    <a href="https://kkkkkkooo999-cyber.github.io/" class="ghlink">Tools</a>
+    <a href="https://kkkkkkooo999-cyber.github.io/tax-price-calculator/de/" class="ghlink" aria-current="page">MwSt</a>
+    <a href="https://payhip.com/UoAutomationLab" class="ghlink" rel="noopener">Shop</a>
+    <a href="https://github.com/kkkkkkooo999-cyber/tax-price-calculator" class="ghlink" rel="noopener">GitHub ↗</a>
+  </nav>
+  <nav class="langs" aria-label="Sprache">
+    <a class="lang-link" href="../" hreflang="en" lang="en">EN</a>
+    <a class="lang-link" href="../ja/" hreflang="ja" lang="ja">日本語</a>
+    <a class="lang-link" href="../de/" hreflang="de" lang="de" aria-current="page">Deutsch</a>
+  </nav>
+</header>
+<main>
+  <section class="hero">
+    <h1>MwSt-Rechner <span class="accent">19 % / 7 %</span></h1>
+    <p class="sub">Netto, Brutto und Steuerbetrag mit dem Regelsteuersatz 19 % oder dem ermäßigten Satz 7 % umrechnen — oder einen eigenen Satz eingeben. Die Rechnung bleibt in Ihrem Browser.</p>
+    <p class="disclaimer">Nur ein Lernwerkzeug. Keine Steuer-, Rechts- oder Buchhaltungsberatung. Sätze können sich ändern — prüfen Sie den aktuellen amtlichen Satz.</p>
+  </section>
+  <section class="card">
+    <div class="fields">
+      <div class="field">
+        <label for="direction">Richtung</label>
+        <select id="direction">
+          <option value="net-to-gross">Netto → Brutto</option>
+          <option value="gross-to-net">Brutto → Netto</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="rate">Steuersatz</label>
+        <select id="rate"></select>
+      </div>
+      <div class="field" id="wrap-custom" hidden>
+        <label for="custom">Eigener Satz (%)</label>
+        <input id="custom" type="number" inputmode="decimal" min="0" max="100" step="any" value="19" />
+      </div>
+      <div class="field">
+        <label for="amount">Betrag</label>
+        <input id="amount" type="number" inputmode="decimal" min="0" step="any" value="100" />
+      </div>
+    </div>
+    <p id="error" class="error" hidden></p>
+    <div id="stats" class="stat-grid" hidden></div>
+    <p class="privacy">Die Beträge werden auf dieser Seite berechnet. Es wird nichts hochgeladen.</p>
+  </section>
+  <aside class="cta card" aria-label="Rechnungspaket">
+    <h2 class="cta-head">Die Steuer gehört auf die Rechnung</h2>
+    <p class="cta-body">Das Invoice &amp; Quote Pack enthält deutsche Vorlagen und einen Hinweis für Kleinunternehmer. Beginnen Sie mit der kostenlosen Probe.</p>
+    <p class="cta-actions">
+      <a class="btn btn-primary" href="https://payhip.com/b/RuSP3" rel="noopener">Kostenlose Rechnungsprobe</a>
+      <a class="btn" href="https://payhip.com/b/t6Dve" rel="noopener">Vollständiges Rechnungspaket</a>
+    </p>
+    <p class="cta-more">Außerdem: der <a href="https://kkkkkkooo999-cyber.github.io/invoice-generator/">Rechnungsgenerator</a>, die <a href="https://payhip.com/b/pcsxw" rel="noopener">Excel-Probe</a> oder der <a href="https://payhip.com/UoAutomationLab" rel="noopener">Uo Automation Lab Shop</a>.</p>
+  </aside>
+  <section class="card howto">
+    <h2>So wird gerechnet</h2>
+    <p>Brutto = Netto × (1 + Satz), kaufmännisch auf zwei Nachkommastellen. Netto = Brutto ÷ (1 + Satz), ebenfalls gerundet. Die Steuer ist Brutto minus Netto, damit die drei Beträge zusammenpassen. Beispiel: 100 € brutto bei 19 % ergeben 84,03 € netto und 15,97 € MwSt.</p>
+    <p>Stand Ende 2026 werden in Deutschland oft 19 % (Regelsteuersatz) und 7 % (ermäßigter Satz) genannt. Diese Seite entscheidet nicht, welcher Satz für Ihre Ware gilt und ob eine Kleinunternehmerregelung greift. Klären Sie das mit einem Steuerberater oder dem Finanzamt. Für die Preiskalkulation vor Steuern nutzen Sie den <a href="https://kkkkkkooo999-cyber.github.io/pricing-margin-calculator/">Margenrechner</a>.</p>
+  </section>
+</main>
+<footer class="site-footer">
+  <p>Ein kostenloses Tool von <a href="https://payhip.com/UoAutomationLab" rel="noopener">Uo Automation Lab</a>. Keine Steuerberatung.</p>
+  <p>Weitere Tools: <a href="https://kkkkkkooo999-cyber.github.io/">Tool-Übersicht</a> · <a href="https://kkkkkkooo999-cyber.github.io/pricing-margin-calculator/">Margenrechner</a> · <a href="https://kkkkkkooo999-cyber.github.io/qr-menu-generator/">QR-Menü-Generator</a> · <a href="https://kkkkkkooo999-cyber.github.io/tax-price-calculator/de/">MwSt-Rechner</a> · <a href="https://kkkkkkooo999-cyber.github.io/invoice-generator/">Rechnungsgenerator</a></p>
+  <p class="attr">Originalrechner von Uo Automation Lab, MIT-Lizenz. Siehe LICENSE in diesem Repository.</p>
+</footer>
+<script type="module" src="../js/app.js"></script>
+</body>
+</html>
